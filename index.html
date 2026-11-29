@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Help for Job (HfJ) — Центр загрузки</title>
-    <meta name="description" content="Официальная страница загрузки Help for Job (HfJ) в стиле Automotive Dashboard.">
+    <meta name="description" content="Официальная страница загрузки Help for Job (HfJ). Версия, релиз и ссылки обновляются автоматически.">
+    <meta name="theme-color" content="#121418">
     <meta property="og:title" content="Help for Job (HfJ) — Центр загрузки">
-    <meta property="og:description" content="Официальная страница загрузки Help for Job (HfJ) в стиле Automotive Dashboard.">
+    <meta property="og:description" content="Официальная страница загрузки Help for Job (HfJ). Версия, релиз и ссылки обновляются автоматически.">
     <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300CCB3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='30' font-weight='bold' fill='%23081210'%3EH%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,6 +36,11 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        ::selection {
+            background: rgba(0, 204, 179, 0.28);
+            color: #FFFFFF;
         }
 
         html, body {
@@ -87,8 +94,37 @@
 
         /* Верхний заголовок над консолью */
         .hero {
+            position: relative;
             text-align: center;
             padding: 4px 8px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            width: 460px;
+            height: 240px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse at center, rgba(0, 204, 179, 0.16), transparent 68%);
+            filter: blur(12px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero p {
+            position: relative;
+        }
+
+        .hero p::after {
+            content: '';
+            display: block;
+            width: 92px;
+            height: 2px;
+            border-radius: 2px;
+            margin: 18px auto 0;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
 
         .hero-badge {
@@ -148,6 +184,7 @@
 
         /* Главная матовая панель в стиле HfJ Automotive Dashboard */
         .dashboard {
+            position: relative;
             background: var(--surface);
             border: 1px solid var(--border-subtle);
             border-radius: 22px;
@@ -156,6 +193,18 @@
                 0 26px 60px var(--shadow-dark),
                 0 2px 6px rgba(0, 0, 0, 0.4),
                 inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            width: 76%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent) 35%, var(--emerald) 65%, transparent);
+            opacity: 0.85;
+            z-index: 2;
         }
 
         /* Шапка панели */
@@ -242,6 +291,27 @@
             box-shadow: 0 0 10px var(--emerald);
         }
 
+        .status-chip.checking {
+            background: linear-gradient(135deg, rgba(48, 44, 20, 0.92), rgba(67, 58, 24, 0.92));
+            border-color: rgba(255, 209, 102, 0.5);
+        }
+
+        .status-chip.checking .dot {
+            background: #FFD166;
+            box-shadow: 0 0 10px #FFD166;
+            animation: pulse 1.2s infinite;
+        }
+
+        .status-chip.offline {
+            background: linear-gradient(135deg, rgba(63, 27, 31, 0.92), rgba(77, 30, 36, 0.92));
+            border-color: rgba(235, 82, 94, 0.5);
+        }
+
+        .status-chip.offline .dot {
+            background: var(--danger);
+            box-shadow: 0 0 10px var(--danger);
+        }
+
         /* Контент панели */
         .dash-body {
             padding: 22px;
@@ -258,6 +328,7 @@
         }
 
         .meta-card {
+            position: relative;
             background: var(--card);
             border: 1px solid rgba(255, 255, 255, 0.045);
             border-radius: 15px;
@@ -269,6 +340,18 @@
             flex-direction: column;
             gap: 4px;
             transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .meta-card::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 0;
+            width: 2px;
+            height: 22px;
+            border-radius: 0 2px 2px 0;
+            background: linear-gradient(180deg, var(--accent), var(--emerald));
+            opacity: 0.75;
         }
 
         .meta-card:hover {
@@ -525,6 +608,109 @@
             background: var(--accent);
         }
 
+        .footer-checked {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--dim);
+            white-space: nowrap;
+        }
+
+        .footer-checked::before {
+            content: '●';
+            color: var(--emerald);
+            margin-right: 6px;
+            font-size: 9px;
+        }
+
+        /* Данные последнего релиза — подтягиваются с GitHub API, не редактируются вручную */
+        .release-panel {
+            position: relative;
+            background:
+                linear-gradient(135deg, rgba(0, 204, 179, 0.07), transparent 55%),
+                var(--card-dark);
+            border: 1px solid rgba(0, 204, 179, 0.16);
+            border-left: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 15px 17px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .release-live {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--emerald);
+        }
+
+        .release-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .release-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-bright);
+            background: rgba(0, 204, 179, 0.1);
+            border: 1px solid rgba(0, 204, 179, 0.22);
+            border-radius: 9px;
+            padding: 4px 11px;
+        }
+
+        .release-date {
+            font-size: 12px;
+            color: var(--dim);
+            white-space: nowrap;
+        }
+
+        .release-notes {
+            font-size: 12.5px;
+            color: var(--dim);
+            line-height: 1.5;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 8px;
+        }
+
+        .release-notes.empty {
+            color: #6f7d8d;
+            font-style: italic;
+        }
+
+        .release-link {
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-bright);
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .release-link:hover {
+            text-decoration: underline;
+            transform: translateX(2px);
+        }
+
+        .release-state {
+            font-size: 11.5px;
+            color: var(--dim);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         @media (max-width: 680px) {
             body {
                 padding: 24px 14px 36px;
@@ -572,7 +758,18 @@
             .dash-footer {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 6px;
                 padding: 12px 16px;
+            }
+
+            .release-panel {
+                padding: 13px 14px;
+            }
+
+            .release-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
             }
         }
     </style>
@@ -596,13 +793,13 @@
                     <div class="brand-emblem">HfJ</div>
                     <div class="brand-text">
                         <strong>HELP FOR JOB</strong>
-                        <span id="header-ver">v29.3.1</span>
+                        <span id="header-ver">—</span>
                     </div>
                 </div>
                 <div class="dash-title">Центр загрузки</div>
-                <div class="status-chip">
+                <div class="status-chip checking" id="status-chip">
                     <span class="dot"></span>
-                    <span>Доступно</span>
+                    <span id="status-text">Проверка…</span>
                 </div>
             </div>
 
@@ -610,19 +807,29 @@
                 <div class="meta-grid">
                     <div class="meta-card">
                         <span class="meta-label">Версия</span>
-                        <span class="meta-value mono" id="card-ver">v c1.7</span>
+                        <span class="meta-value mono" id="card-ver">—</span>
                     </div>
                     <div class="meta-card">
                         <span class="meta-label">Среда запуска</span>
                         <span class="meta-value">MonetLoader / MoonLoader</span>
                     </div>
                     <div class="meta-card">
-                        <span class="meta-label">Дизайн</span>
-                        <span class="meta-value">Automotive Matte</span>
+                        <span class="meta-label">Релизов</span>
+                        <span class="meta-value mono" id="release-count">—</span>
                     </div>
                 </div>
 
-                <a class="download-bar" href="https://github.com/hshajqk710-glitch/Help-for-Job/releases" target="_blank" rel="noopener noreferrer">
+                <section class="release-panel" id="release-panel" aria-live="polite">
+                    <div class="release-head">
+                        <span class="release-tag"><span class="release-live">LIVE</span><span id="release-tag">загрузка…</span></span>
+                        <span class="release-date" id="release-date">—</span>
+                    </div>
+                    <div class="release-notes empty" id="release-notes">Опрашиваем GitHub Releases…</div>
+                    <a class="release-link" id="release-link" href="https://github.com/hshajqk710-glitch/Help-for-Job/releases" target="_blank" rel="noopener noreferrer">Полный список изменений →</a>
+                    <div class="release-state" id="release-state">Версия, дата и ссылка обновляются автоматически</div>
+                </section>
+
+                <a class="download-bar" id="download-link" href="https://github.com/hshajqk710-glitch/Help-for-Job/releases" target="_blank" rel="noopener noreferrer">
                     <div class="download-left">
                         <div class="download-icon-circle" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -637,7 +844,7 @@
                         </div>
                     </div>
                     <div class="download-cta">
-                        <span>Перейти к загрузке</span>
+                        <span id="dl-cta">Перейти к загрузке</span>
                         <span aria-hidden="true">→</span>
                     </div>
                 </a>
@@ -683,27 +890,179 @@
                     <span class="accent-bar" aria-hidden="true"></span>
                     <span>Help for Job (HfJ)</span>
                 </div>
-                <span>Требуется MoonLoader или MonetLoader</span>
+                <span>MoonLoader / MonetLoader</span>
+                <span class="footer-checked" id="checked-at">проверка…</span>
             </footer>
         </section>
     </main>
 
     <script>
         (function () {
-            fetch('https://raw.githubusercontent.com/hshajqk710-glitch/Help-for-Job/main/version.txt', { cache: 'no-store' })
-                .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-                .then(function (txt) {
-                    var m = (txt || '').trim().match(/^v?(\d+\.\d+\.\d+)$/);
-                    if (!m) return;
-                    var v = 'v' + m[1];
-                    var hv = document.getElementById('header-ver');
-                    var cv = document.getElementById('card-ver');
-                    var ds = document.getElementById('dl-sub');
-                    if (hv) hv.textContent = v;
-                    if (cv) cv.textContent = v;
-                    if (ds) ds.textContent = 'Актуальный релиз ' + v + ' · Один .lua файл';
+            'use strict';
+
+            var OWNER = 'hshajqk710-glitch';
+            var REPO = 'Help-for-Job';
+            var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+            var REFRESH_MS = 10 * 60 * 1000;
+
+            function el(id) { return document.getElementById(id); }
+            function setText(id, value) {
+                var node = el(id);
+                if (node) node.textContent = value;
+            }
+            function setStatus(text, mode) {
+                setText('status-text', text);
+                var chip = el('status-chip');
+                if (chip) {
+                    chip.classList.remove('checking', 'offline');
+                    if (mode) chip.classList.add(mode);
+                }
+            }
+            function markChecked(ok) {
+                var time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                setText('checked-at', (ok ? 'проверено ' : 'ошибка ') + time);
+            }
+            function formatVersion(tag) {
+                tag = (tag || '').trim();
+                if (!tag) return '—';
+                return /^\d/.test(tag) ? 'v' + tag : tag;
+            }
+            function formatDate(iso) {
+                if (!iso) return '—';
+                var d = new Date(iso);
+                if (isNaN(d.getTime())) return iso;
+                return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+                    ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            }
+            function pickRelease(list) {
+                var releases = (list || []).filter(function (r) { return r && !r.draft; });
+                releases.sort(function (a, b) {
+                    var ta = new Date(a.published_at || a.created_at || 0).getTime();
+                    var tb = new Date(b.published_at || b.created_at || 0).getTime();
+                    return tb - ta;
+                });
+                return releases[0] || null;
+            }
+            function pickAsset(release) {
+                var assets = (release && release.assets) || [];
+                var i;
+                for (i = 0; i < assets.length; i++) {
+                    if (/\.lua$/i.test(assets[i].name || '') && assets[i].browser_download_url) return assets[i];
+                }
+                for (i = 0; i < assets.length; i++) {
+                    if (assets[i].browser_download_url) return assets[i];
+                }
+                return null;
+            }
+            function summarize(body) {
+                var lines = (body || '').split(/\r?\n/);
+                for (var i = 0; i < lines.length; i++) {
+                    var line = lines[i].trim();
+                    if (!line || /^!\[/.test(line) || /^\|/.test(line) || /^---+$/.test(line) || /^#+\s/.test(line)) continue;
+                    line = line.replace(/^>\s*/, '')
+                        .replace(/\*\*/g, '')
+                        .replace(/`/g, '')
+                        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+                    if (line.length < 12) continue;
+                    return line.length > 200 ? line.slice(0, 197) + '…' : line;
+                }
+                return '';
+            }
+            function setChangelog(url) {
+                var link = el('release-link');
+                if (link) link.href = url || API + '/releases';
+            }
+            function renderRelease(release, count) {
+                if (!release) return false;
+                var tag = formatVersion(release.tag_name);
+                var date = formatDate(release.published_at || release.created_at);
+                var asset = pickAsset(release);
+                var download = el('download-link');
+
+                setText('header-ver', tag);
+                setText('card-ver', tag);
+                setText('release-count', String(count || 1));
+                setText('release-tag', tag);
+                setText('release-date', date);
+                setText('dl-cta', 'Скачать ' + tag);
+                setText('dl-sub', 'Актуальный релиз ' + tag + ' · ' + date);
+                setStatus('Доступно', '');
+                document.title = 'Help for Job ' + tag + ' — Центр загрузки';
+                markChecked(true);
+
+                var target = (asset && asset.browser_download_url) || release.html_url || API + '/releases';
+                if (download) download.href = target;
+                setChangelog(release.html_url);
+
+                var notes = el('release-notes');
+                if (notes) {
+                    var summary = summarize(release.body);
+                    notes.textContent = summary || 'Описание релиза не указано — откройте полный changelog.';
+                    notes.classList.toggle('empty', !summary);
+                }
+                setText('release-state', 'Данные получены с GitHub Releases');
+                return true;
+            }
+            function renderFallback(text) {
+                var raw = (text || '').trim();
+                if (!raw) return false;
+                var tag = formatVersion(raw.replace(/^v/i, ''));
+                setText('header-ver', tag);
+                setText('card-ver', tag);
+                setText('release-count', '—');
+                setText('release-tag', tag);
+                setText('release-date', 'из version.txt');
+                setText('dl-sub', 'Актуальная версия ' + tag);
+                setStatus('Доступно', '');
+                document.title = 'Help for Job ' + tag + ' — Центр загрузки';
+                markChecked(true);
+                setChangelog(API + '/releases');
+                var notes = el('release-notes');
+                if (notes) {
+                    notes.textContent = 'Релизы недоступны, показана версия из репозитория.';
+                    notes.classList.add('empty');
+                }
+                setText('release-state', 'Резервный источник: version.txt');
+                return true;
+            }
+            function setLoading() {
+                setText('release-state', 'Опрашиваем GitHub Releases…');
+                setStatus('Проверка…', 'checking');
+                setText('checked-at', 'проверка…');
+            }
+            function onError() {
+                setText('release-state', 'Не удалось получить данные — показаны резервные значения');
+                setStatus('Офлайн', 'offline');
+                markChecked(false);
+            }
+
+            function load() {
+                setLoading();
+                fetch(API + '/releases?per_page=10', {
+                    cache: 'no-store',
+                    headers: { 'Accept': 'application/vnd.github+json' }
                 })
-                .catch(function () {});
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(function (list) {
+                        if (renderRelease(pickRelease(list), (list || []).length)) return null;
+                        return fetch('https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/version.txt', { cache: 'no-store' });
+                    })
+                    .then(function (response) {
+                        if (!response) return null;
+                        if (!response.ok) throw new Error('fallback HTTP ' + response.status);
+                        return response.text();
+                    })
+                    .then(function (text) {
+                        if (text && !renderFallback(text)) onError();
+                    })
+                    .catch(onError);
+            }
+
+            load();
+            setInterval(load, REFRESH_MS);
         })();
     </script>
 </body>
